@@ -1,0 +1,302 @@
+{
+  "manifestVersion": 2,
+  "id": "claude-ui",
+  "name": {
+    "en": "Claude UI",
+    "zh-CN": "Claude UI"
+  },
+  "version": "1.6.45",
+  "description": {
+    "en": "A Claude-inspired appearance for CodexHost: warm light/dark palette, the original Claude lockup, a pixel companion, Chinese permission copy, and resilient host-control compatibility.",
+    "zh-CN": "为 CodexHost 提供 Claude 风格外观：暖色明暗主题、原版 Claude 标识、像素宠物、中文权限文案与宿主控件兼容层。"
+  },
+  "details": {
+    "en": "### Highlights\n- Claude-style palette, typography, icons, and dialog surfaces for light and dark themes.\n- Original Claude sunburst and serif wordmark in the sidebar; a compact mark follows the collapsed rail and conversation title.\n- A pixel companion perched on the composer, with idle/working/approval/error states, drag and click interactions, and sidebar-follow behavior.\n- Companion hides on Context Insights, including the shadow-DOM composer dock and full page.\n- Localized Chinese permission labels, descriptions, and choices.\n- Settings page for appearance, typography, pet, compatibility status, and theme restore.\n\n### Compatibility\n- Web and Desktop surfaces.\n- Compatibility registry for host controls with fallbacks and a settings status card.\n- File-change cards, composer adornments, queues, popovers, and right-bar seams are isolated from the companion anchor.\n- Frontend-only; no backend, telemetry, or external network calls.\n\nClaude and the Claude logo are trademarks of Anthropic. This is an unofficial community theme and is not affiliated with Anthropic.",
+    "zh-CN": "### 主要功能\n- Claude 风格配色、字体、图标与对话框，支持明暗主题。\n- 侧栏原版 Claude 太阳芒与衬线字标；收起侧栏时使用紧凑标记并跟随会话标题。\n- 像素宠物停在输入框上沿，支持待命/工作/审批/错误状态、拖拽与点击互动、侧栏跟随。\n- 打开上下文洞察时隐藏宠物，覆盖 shadow DOM 的 composer dock 与完整页面。\n- 中文权限标签、说明与选项。\n- 设置页：外观、字体、宠物、兼容状态与主题恢复。\n\n### 兼容性\n- 支持 Web 与 Desktop 表面。\n- 宿主控件兼容注册表，带 fallback 与设置页状态卡。\n- 文件变更卡、composer 附饰、队列、popover 与右栏接缝不参与宠物锚点。\n- 纯前端；无 backend、无遥测、无外部网络请求。\n\nClaude 与 Claude 标志是 Anthropic 的商标；本项目为社区非官方主题，与 Anthropic 无隶属关系。"
+  },
+  "author": "CodexHost Claude UI",
+  "categories": [
+    "appearance",
+    "interface"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshots/composer.png",
+    "assets/screenshots/thread.png",
+    "assets/screenshots/permission.png"
+  ],
+  "settingsSchema": [
+    {
+      "key": "enabled",
+      "type": "boolean",
+      "label": {
+        "en": "Icons & fonts",
+        "zh-CN": "图标与字体"
+      },
+      "description": {
+        "en": "Mask-based Claude icons, local fonts, status colors and compact sidebar.",
+        "zh-CN": "CSS mask 图标、本地字体、状态色与紧凑侧栏。"
+      },
+      "default": true
+    },
+    {
+      "key": "theme",
+      "type": "boolean",
+      "label": {
+        "en": "Claude colors",
+        "zh-CN": "Claude 配色"
+      },
+      "description": {
+        "en": "Warm Claude palette tokens scoped to CodexHost surfaces.",
+        "zh-CN": "按 CodexHost 表面作用域生效的暖色 Claude token。"
+      },
+      "default": true
+    },
+    {
+      "key": "replaceBrand",
+      "type": "boolean",
+      "label": {
+        "en": "Original Claude logo",
+        "zh-CN": "左上角原版 Claude 标志"
+      },
+      "description": {
+        "en": "In-place original Claude sunburst + serif wordmark on the web/desktop shell and Codex Desktop; monochrome (#FDFDFD on dark, #141413 on light). Off restores the host brand (web icon layer still follows enabled).",
+        "zh-CN": "在 Web/桌面壳与 Codex Desktop 原位显示原版 Claude 太阳芒 + 衬线字标；单色（深色 #FDFDFD、亮色 #141413）。关闭后恢复宿主标志（web 图标层仍受 enabled 控制）。"
+      },
+      "default": true
+    },
+    {
+      "key": "mascot",
+      "type": "select",
+      "label": {
+        "en": "Companion pet",
+        "zh-CN": "桌面小宠物"
+      },
+      "description": {
+        "en": "Pixel companion next to the composer on the web/desktop shell and Codex Desktop; off removes it completely.",
+        "zh-CN": "Web/桌面壳与 Codex Desktop 输入框旁的像素小宠物；关闭后完全移除。"
+      },
+      "options": [
+        {
+          "value": "off",
+          "label": {
+            "en": "Off",
+            "zh-CN": "关闭"
+          }
+        },
+        {
+          "value": "crab",
+          "label": {
+            "en": "Clawd Crab",
+            "zh-CN": "Clawd 像素蟹"
+          }
+        },
+        {
+          "value": "deepy",
+          "label": {
+            "en": "Deepy Whale",
+            "zh-CN": "Deepy 小鲸鱼"
+          }
+        },
+        {
+          "value": "whalegirl",
+          "label": {
+            "en": "Whale Girl",
+            "zh-CN": "鲸娘"
+          }
+        }
+      ],
+      "default": "crab"
+    },
+    {
+      "key": "mascotStyle",
+      "type": "select",
+      "label": {
+        "en": "Pet style",
+        "zh-CN": "宠物画风"
+      },
+      "description": {
+        "en": "Pixel frame animation or vector SVG fallback; missing assets fall back automatically.",
+        "zh-CN": "像素帧动画或矢量 SVG 兜底；资源缺失时自动回退。"
+      },
+      "options": [
+        {
+          "value": "pixel",
+          "label": {
+            "en": "Pixel",
+            "zh-CN": "像素"
+          }
+        },
+        {
+          "value": "vector",
+          "label": {
+            "en": "Vector",
+            "zh-CN": "矢量"
+          }
+        }
+      ],
+      "default": "pixel"
+    },
+    {
+      "key": "mascotChatter",
+      "type": "boolean",
+      "label": {
+        "en": "Pet chatter",
+        "zh-CN": "宠物说话"
+      },
+      "description": {
+        "en": "Bilingual speech bubbles on click, thinking and completion.",
+        "zh-CN": "点击、思考和完成时显示中英双语气泡。"
+      },
+      "default": true
+    },
+    {
+      "key": "compactSidebar",
+      "type": "boolean",
+      "label": {
+        "en": "Compact sidebar",
+        "zh-CN": "紧凑侧栏"
+      },
+      "description": {
+        "en": "Changes sidebar row height and gaps only.",
+        "zh-CN": "只调整侧栏行高与间距。"
+      },
+      "default": true
+    },
+    {
+      "key": "dialog",
+      "type": "boolean",
+      "label": {
+        "en": "Dialog style",
+        "zh-CN": "对话样式"
+      },
+      "description": {
+        "en": "Message, Markdown/code, tools/Thinking and file-change surfaces.",
+        "zh-CN": "消息、Markdown/代码、工具/Thinking 和文件变更表面。"
+      },
+      "default": true
+    },
+    {
+      "key": "dialogStrength",
+      "type": "select",
+      "label": {
+        "en": "Dialog strength",
+        "zh-CN": "对话强度"
+      },
+      "description": {
+        "en": "Subtle or strong contrast; keeps 820px column and gap 14.",
+        "zh-CN": "标准或强化对比；保持 820px 列宽与 gap 14。"
+      },
+      "options": [
+        {
+          "value": "subtle",
+          "label": {
+            "en": "Subtle",
+            "zh-CN": "标准"
+          }
+        },
+        {
+          "value": "strong",
+          "label": {
+            "en": "Strong",
+            "zh-CN": "强化"
+          }
+        }
+      ],
+      "default": "strong"
+    },
+    {
+      "key": "cny",
+      "type": "boolean",
+      "label": {
+        "en": "CNY pricing",
+        "zh-CN": "人民币计价"
+      },
+      "description": {
+        "en": "Independent of the icon layer; restores dollars and aria-label when off.",
+        "zh-CN": "独立于图标层；关闭后恢复美元与 aria-label。"
+      },
+      "default": true
+    },
+    {
+      "key": "rate",
+      "type": "number",
+      "label": {
+        "en": "USD → CNY rate",
+        "zh-CN": "美元兑人民币汇率"
+      },
+      "description": {
+        "en": "Used by the composer usage strip and the settings preview.",
+        "zh-CN": "用于输入框用量条与设置页预览。"
+      },
+      "min": 0.1,
+      "max": 100,
+      "step": 0.1,
+      "default": 7.2
+    },
+    {
+      "key": "threadActions",
+      "type": "boolean",
+      "label": {
+        "en": "Pin action",
+        "zh-CN": "置顶操作"
+      },
+      "description": {
+        "en": "Archive is always shown; this only controls pin.",
+        "zh-CN": "归档始终显示；此项只控制置顶。"
+      },
+      "default": true
+    },
+    {
+      "key": "composerV2",
+      "type": "boolean",
+      "label": {
+        "en": "Composer v2",
+        "zh-CN": "输入框 v2"
+      },
+      "description": {
+        "en": "Layout-level card, separate footer and round send; off returns to the 1.4.1 skin.",
+        "zh-CN": "布局级卡片、独立底部与圆形发送；关闭后回到 1.4.1 皮肤。"
+      },
+      "default": true
+    },
+    {
+      "key": "showWidget",
+      "type": "boolean",
+      "label": {
+        "en": "Show floating widget",
+        "zh-CN": "显示悬浮挂件"
+      },
+      "description": {
+        "en": "Adds the Claude quick-settings button above the composer; off removes it.",
+        "zh-CN": "在输入框上方显示 Claude 快捷设置按钮；关闭后完全移除。"
+      },
+      "default": true
+    }
+  ],
+  "page": {
+    "apiVersion": 1,
+    "entry": "page/index.mjs",
+    "style": "page/style.css",
+    "title": {
+      "en": "Claude UI Settings",
+      "zh-CN": "Claude UI 设置中心"
+    }
+  },
+  "widget": {
+    "apiVersion": 1,
+    "entry": "widget/index.mjs",
+    "style": "widget/style.css"
+  },
+  "web": {
+    "apiVersion": 1,
+    "entry": "web/index.mjs",
+    "style": "web/style.css"
+  },
+  "desktop": {
+    "apiVersion": 1,
+    "script": "desktop.js",
+    "style": "desktop.css"
+  },
+  "repository": "https://github.com/JraveCary/ch-claude-ui"
+}

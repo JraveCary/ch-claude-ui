@@ -1,0 +1,19 @@
+{
+  "name": "claude-ui-host-extension",
+  "version": "1.6.45",
+  "private": true,
+  "description": "Claude-inspired appearance, brand, settings, and pixel companion extension for CodexHost.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "package": "node scripts/package.mjs",
+    "release:check": "npm run validate && npm run package && npm run validate"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JraveCary/ch-claude-ui.git"
+  }
+}

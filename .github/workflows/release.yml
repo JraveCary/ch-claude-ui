@@ -1,0 +1,46 @@
+name: Release CodexHost extension
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install declared dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+
+      - name: Static validation before packaging
+        run: node scripts/validate.mjs --tag "$GITHUB_REF_NAME"
+
+      - name: Build deterministic extension ZIP
+        run: node scripts/package.mjs
+
+      - name: Validate built ZIP
+        run: node scripts/validate.mjs --tag "$GITHUB_REF_NAME" --zip "dist/claude-ui-${GITHUB_REF_NAME#v}.zip"
+
+      - name: Publish GitHub Release
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/claude-ui-${VERSION}.zip" \
+            assets/icon.png \
+            assets/screenshots/*.png \
+            --title "claude-ui ${VERSION}" \
+            --generate-notes \
+            --verify-tag
