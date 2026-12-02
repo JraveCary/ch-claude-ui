@@ -7,7 +7,7 @@ import {
   MASCOT_STYLES,
 } from "../shared/settings.mjs";
 
-const VERSION = "1.6.45";
+const VERSION = "1.6.46";
 
 const SECTIONS = [
   ["appearance", "外观", "Appearance"],

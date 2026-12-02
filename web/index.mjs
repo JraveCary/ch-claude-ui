@@ -16,7 +16,7 @@ import {
   closestControl,
 } from "../shared/compat.mjs";
 
-const VERSION = "1.6.45";
+const VERSION = "1.6.46";
 const PET_STYLE_TEXT = `${PET_CSS}\n${PET_HOST_CSS}`;
 const BRAND_STYLE_TEXT = BRAND_CSS;
 const ROOT_ATTR = "data-cx-icons-fonts";

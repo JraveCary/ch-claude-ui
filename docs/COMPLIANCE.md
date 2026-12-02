@@ -1,7 +1,7 @@
 # Compliance Audit
 
 Audit date: **2026-12-02**  
-Candidate: **claude-ui 1.6.45**  
+Candidate: **claude-ui 1.6.46**  
 Baseline fixes: **1.6.23 compatibility + 1.6.24 single logo + 1.6.25 body mount + 1.6.26 visual stacking + 1.6.27/31/32/34/35 context hiding + 1.6.28/36 file-change isolation + 1.6.29 aria/context reliability + 1.6.30 rail brand + 1.6.44 fixed brand layering + 1.6.45 production cleanup**  
 Official authoring guide: `codexhost-add-desktop-extension/SKILL.md`  
 Registry guide: `BytePioneer-AI/codexhost-extensions-registry/README.md`
@@ -326,11 +326,11 @@ Final package:
 
 | Property | Result |
 |---|---|
-| File | `dist/claude-ui-1.6.45.zip` |
+| File | `dist/claude-ui-1.6.46.zip` |
 | Files | 97 |
-| Bytes | 1,179,632 |
+| Bytes | 1,179,301 |
 | Methods | STORE, DEFLATE |
-| Repeat-build SHA-256 | `ba15b81420612c44bb4a2335236065876d64f32ab2a8e7877209cff9900dee64` |
+| Repeat-build SHA-256 | `9f80d6598914c171129786fdb496cee61cc1995e4f85db329647223032cfb0cc` |
 
 Required properties:
 

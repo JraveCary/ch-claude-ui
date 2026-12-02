@@ -86,7 +86,7 @@ Example after replacing the owner:
 {
   "id": "claude-ui",
   "repository": "https://github.com/JraveCary/ch-claude-ui",
-  "asset": "claude-ui-1.6.45.zip",
+  "asset": "claude-ui-1.6.46.zip",
   "trustTier": "community",
   "minCodexHostVersion": "0.31.0"
 }

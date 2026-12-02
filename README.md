@@ -1,8 +1,8 @@
-# Claude UI for CodexHost
+﻿# Claude UI for CodexHost
 
 为 CodexHost 提供 Claude 风格外观、品牌标识、像素宠物和中文界面的社区主题扩展。
 
-当前版本：**1.6.45** · [仓库](https://github.com/JraveCary/ch-claude-ui) · [Releases](https://github.com/JraveCary/ch-claude-ui/releases)
+当前版本：**1.6.46** · [仓库](https://github.com/JraveCary/ch-claude-ui) · [Releases](https://github.com/JraveCary/ch-claude-ui/releases)
 
 ![Claude UI 侧栏与品牌](assets/screenshots/thread.png)
 
@@ -24,7 +24,7 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/JraveCary/ch-claude-ui/releases) 下载 `claude-ui-1.6.45.zip`。
+1. 从 [Releases](https://github.com/JraveCary/ch-claude-ui/releases) 下载 `claude-ui-1.6.46.zip`。
 2. 在 CodexHost 中打开「插件」→ 安装本地扩展 / 从文件安装。
 3. 启用 **Claude UI**，按需在设置页调整主题、字体和宠物。
 

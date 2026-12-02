@@ -2002,6 +2002,13 @@ global.ClaudeUiPet = Object.freeze({
   --cx-pet-border: rgba(253, 253, 253, 0.16);
   color-scheme: dark;
 }
+/* The host styles every [data-state="error"] node; the pet uses that state too.
+   Keep the perch/root surface transparent so no card-like block appears. */
+.cx-pet-perch[data-state="error"],
+.cs-pet-root[data-state="error"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
 .cx-pet-perch[data-hidden="true"] {
   opacity: 0;
   visibility: hidden;
@@ -3229,7 +3236,7 @@ function activate(api) {
   const cleanups = [];
 
   const debug = {
-    version: "1.6.45",
+    version: "1.6.46",
     syncCount: 0,
     lastReason: "init",
     settings: null,

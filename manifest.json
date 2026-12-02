@@ -5,7 +5,7 @@
     "en": "Claude UI",
     "zh-CN": "Claude UI"
   },
-  "version": "1.6.45",
+  "version": "1.6.46",
   "description": {
     "en": "A Claude-inspired appearance for CodexHost: warm light/dark palette, the original Claude lockup, a pixel companion, Chinese permission copy, and resilient host-control compatibility.",
     "zh-CN": "为 CodexHost 提供 Claude 风格外观：暖色明暗主题、原版 Claude 标识、像素宠物、中文权限文案与宿主控件兼容层。"

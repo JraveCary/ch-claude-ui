@@ -20,7 +20,7 @@
  * hash class changes before the registry is updated.
  */
 
-export const COMPAT_VERSION = "1.6.45";
+export const COMPAT_VERSION = "1.6.46";
 
 /** Current CodexHost hash classes (the volatile part of the host DOM). */
 export const HASH_CLASSES = Object.freeze({

@@ -1,4 +1,9 @@
-# Changelog
+﻿# Changelog
+
+## 1.6.46
+
+- Fix the light background behind the pixel companion in error state: the dialog-style `[data-state="error"]` rule no longer applies to `.cx-pet-perch` / `.cs-pet-root`; defensive transparent background/border on the companion.
+- Cleanup: remove unused brand layout/diagnostic code and unreferenced fonts; production ZIP is 96 runtime files.
 
 All notable changes to Claude UI are documented here. Versions before 1.6.22
 are reconstructed from the delivered candidate manifest and task reports.
@@ -54,8 +59,8 @@ are reconstructed from the delivered candidate manifest and task reports.
   50, while keeping the pet at 2147483647.
 - Replace direct settings hiding with occlusion-aware layout selection through
   `findOccludingPanel()` and light/shadow visible panel collection.
-- Degrade layout in order: full logo → 20px mark-only → left of panel → safe
-  corner rail → hide only when all safe positions are genuinely covered.
+- Degrade layout in order: full logo 鈫?20px mark-only 鈫?left of panel 鈫?safe
+  corner rail 鈫?hide only when all safe positions are genuinely covered.
 - Keep the collapsed-sidebar title mark with its own occluder fallback.
 - Preserve Context page brand visibility when the panel covers conversation but
   not the sidebar.
@@ -70,7 +75,7 @@ are reconstructed from the delivered candidate manifest and task reports.
   includes Settings/Preferences.
 - Detect the visible `[data-shortcut-modal="settings"]` settings modal.
 - Detect visible `[role="dialog"][aria-modal="true"]` content containing
-  “通用设置” or Settings.
+  鈥滈€氱敤璁剧疆鈥?or Settings.
 - Hide the full brand overlay and collapsed title mark as soon as any signal is
   visible; restore after settings closes.
 - Keep z-index 35 brand fallback and 1.6.39 open-Shadow-DOM settings scanning.
@@ -119,7 +124,7 @@ are reconstructed from the delivered candidate manifest and task reports.
 
 - Recognize the real CodexHost 0.32.1 file-change card:
   `section[data-turn-changes]` with `chat.filesChanged` /
-  `N 个文件已更改` and View/Hide Changes controls.
+  `N 涓枃浠跺凡鏇存敼` and View/Hide Changes controls.
 - Add `FILE_CHANGE_SELECTOR` and `FILE_CHANGE_TEXT` fallbacks for cards whose
   data attributes/classes differ.
 - Exclude file-change cards and any full-width wrapper containing them from pet
@@ -146,8 +151,8 @@ are reconstructed from the delivered candidate manifest and task reports.
 - Restrict percentage/usage-label exclusion to Context **buttons only**, so a
   bottom percentage meter does not hide the pet.
 - Detect full CH CONTEXT pages unconditionally when visible page-level markers
-  are present, including pages whose text also contains “已用/%”.
-- Accept both `CH CONTEXT` title and `返回对话` back-control variants as page
+  are present, including pages whose text also contains 鈥滃凡鐢?%鈥?
+- Accept both `CH CONTEXT` title and `杩斿洖瀵硅瘽` back-control variants as page
   signals.
 - Preserve inline Context meter/panel detection and all earlier context, pet,
   brand, round-corner, z-index, sidebar, attachment, and compatibility fixes.
@@ -171,7 +176,7 @@ are reconstructed from the delivered candidate manifest and task reports.
 
 ## 1.6.30
 
-- Keep a compact 20×20 Claude sunburst mark in a collapsed Sidebar icon rail.
+- Keep a compact 20脳20 Claude sunburst mark in a collapsed Sidebar icon rail.
 - Show only the sunburst in the rail; hide the wordmark and full brand overlay.
 - Restore the complete sunburst + wordmark when the Sidebar expands.
 - Observe Sidebar size and state changes with ResizeObserver/MutationObserver;

@@ -2253,8 +2253,8 @@ html[data-cx-dialog-style="on"] [data-step-process] pre {
   font-size: 11px;
   line-height: 1.55;
 }
-html[data-cx-dialog-style="on"] [data-status="error"],
-html[data-cx-dialog-style="on"] [data-state="error"],
+html[data-cx-dialog-style="on"] [data-status="error"]:not(.cx-pet-perch):not(.cs-pet-root),
+html[data-cx-dialog-style="on"] [data-state="error"]:not(.cx-pet-perch):not(.cs-pet-root),
 html[data-cx-dialog-style="on"] [data-chat-flow-kind="tool-call"][data-error="true"] {
   border-color: color-mix(in srgb, #c45b4a 55%, var(--csr-border)) !important;
   background: color-mix(in srgb, #c45b4a 8%, var(--csr-surface)) !important;
@@ -3300,6 +3300,13 @@ body:has(.cx-brand-rail[data-hidden="false"]) [data-cif-brand-word] {
   --cx-pet-surface: #262625;
   --cx-pet-border: rgba(253, 253, 253, 0.16);
   color-scheme: dark;
+}
+/* The host styles every [data-state="error"] node; the pet uses that state too.
+   Keep the perch/root surface transparent so no card-like block appears. */
+html .cx-pet-perch[data-state="error"],
+html .cs-pet-root[data-state="error"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
 }
 .cx-pet-perch[data-hidden="true"] {
   opacity: 0;
